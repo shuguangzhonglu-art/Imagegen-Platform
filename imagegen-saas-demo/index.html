@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flux Credit Studio 图像生成平台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">FC</div>
+          <div>
+            <p class="eyebrow">Image Generation Platform</p>
+            <h1>Flux Credit Studio</h1>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-link active" data-tab="overview">概览</button>
+          <button class="nav-link" data-tab="studio">生成工作台</button>
+          <button class="nav-link" data-tab="credits">积分中心</button>
+          <button class="nav-link" data-tab="library">作品库</button>
+        </nav>
+
+        <section class="account-card">
+          <div class="avatar">H</div>
+          <div>
+            <strong>hema@demo.ai</strong>
+            <p>专业版账户</p>
+          </div>
+        </section>
+
+        <section class="wallet-card">
+          <p class="eyebrow">当前余额</p>
+          <div class="wallet-points">
+            <span id="walletPoints">1280</span>
+            <small>积分</small>
+          </div>
+          <div class="wallet-meta">
+            <span>本周已生成 42 张</span>
+            <span>成功率 97.8%</span>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <div class="masthead">
+          <span>Flux Credit Studio</span>
+          <span>Vol. 01</span>
+          <span>Official Product Preview</span>
+        </div>
+
+        <header class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">会员账户 · 卡密积分 · 图像生成</p>
+            <h2>面向商业化运营的图像生成服务平台</h2>
+            <p class="hero-text">
+              平台围绕账户体系、卡密积分与图像生成任务构建完整闭环，支持用户登录、积分兑换、任务提交、结果回看与历史管理，适合后续直接承接正式产品开发。
+            </p>
+            <div class="hero-notes">
+              <span>会员体系</span>
+              <span>积分计费</span>
+              <span>生成服务</span>
+            </div>
+            <div class="hero-actions">
+              <button class="primary" data-jump="studio">立即生成</button>
+              <button class="secondary" data-jump="credits">兑换卡密</button>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="signal-card">
+              <p>任务队列状态</p>
+              <strong>03 个任务执行中</strong>
+              <div class="signal-bars">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="signal-card muted">
+              <p>标准计费规则</p>
+              <strong>1 张图片消耗 40 积分</strong>
+              <small>1024x1024 / 标准质量</small>
+            </div>
+          </div>
+        </header>
+
+        <section class="content-panel active" data-panel="overview">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Overview</p>
+              <h3>产品结构预览</h3>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>今日充值</span>
+                <strong>6,480</strong>
+                <small>卡密兑换入账积分</small>
+                <em>兑付速率稳定</em>
+              </article>
+            <article class="metric-card">
+              <span>今日消耗</span>
+              <strong>4,120</strong>
+              <small>生成任务实际扣费</small>
+                <em>任务转化活跃</em>
+              </article>
+            <article class="metric-card">
+              <span>待处理任务</span>
+              <strong>11</strong>
+              <small>队列和失败重试都算在内</small>
+                <em>队列运行稳定</em>
+              </article>
+          </div>
+
+          <div class="overview-grid">
+            <article class="showcase-card">
+              <div class="showcase-copy">
+                <p class="eyebrow">Landing Surface</p>
+                <h4>优先展示结果质量，再建立购买意愿</h4>
+                <p>
+                  首页应优先传达生成效果、响应效率与积分消耗规则，让用户快速理解购买路径，并建立对服务质量与交付体验的信任。
+                </p>
+              </div>
+              <div class="mini-gallery">
+                <div class="thumb art-a"></div>
+                <div class="thumb art-b"></div>
+                <div class="thumb art-c"></div>
+              </div>
+            </article>
+
+            <article class="roadmap-card">
+              <p class="eyebrow">MVP Modules</p>
+              <ul>
+                <li>邮箱登录 / 个人中心</li>
+                <li>卡密兑换 / 积分流水</li>
+                <li>文生图任务 / 队列状态</li>
+                <li>作品历史 / 下载与复用</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-panel" data-panel="studio">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Studio</p>
+              <h3>生成工作台</h3>
+            </div>
+            <div class="price-tag">预计消耗 <span id="costPreview">40</span> 积分</div>
+          </div>
+
+          <div class="studio-grid">
+            <form class="generator-card" id="generatorForm">
+              <label>
+                <span>提示词</span>
+                <textarea id="promptInput" rows="6" placeholder="例如：高端护肤品广告图，玻璃瓶身，暖调布光，商业摄影质感"></textarea>
+              </label>
+
+              <div class="form-row">
+                <label>
+                  <span>尺寸</span>
+                  <select id="sizeSelect">
+                    <option value="40">1024 × 1024</option>
+                    <option value="60">1536 × 1024</option>
+                    <option value="80">2048 × 2048</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span>数量</span>
+                  <select id="countSelect">
+                    <option value="1">1 张</option>
+                    <option value="2">2 张</option>
+                    <option value="4">4 张</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label>
+                  <span>风格</span>
+                  <select>
+                    <option>品牌广告</option>
+                    <option>动漫海报</option>
+                    <option>时尚编辑</option>
+                    <option>概念设计</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span>输出质量</span>
+                  <select>
+                    <option>标准质量</option>
+                    <option>高细节质量</option>
+                  </select>
+                </label>
+              </div>
+
+              <button class="primary full" type="submit">提交生成</button>
+            </form>
+
+            <div class="preview-card">
+              <div class="preview-head">
+                <p class="eyebrow">Live Result</p>
+                <span id="jobStatus">待提交</span>
+              </div>
+              <div class="preview-art" id="previewArt">
+                <div class="preview-overlay">
+                  <strong>结果预览区</strong>
+                  <p>任务完成后，此处展示最新生成结果</p>
+                </div>
+              </div>
+              <div class="preview-caption">
+                <span>实时结果预览</span>
+                <span>支持归档管理</span>
+              </div>
+              <div class="timeline">
+                <div class="timeline-item done">任务创建</div>
+                <div class="timeline-item" id="stepRender">模型生成</div>
+                <div class="timeline-item" id="stepFinish">结果入库</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-panel" data-panel="credits">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Credits</p>
+              <h3>卡密与积分</h3>
+            </div>
+          </div>
+
+          <div class="credits-grid">
+            <article class="redeem-card">
+              <p class="eyebrow">Redeem Code</p>
+              <h4>输入卡密，直接加积分</h4>
+              <div class="redeem-row">
+                <input id="redeemInput" type="text" placeholder="请输入卡密，例如：FC-880-START" />
+                <button class="primary" id="redeemBtn" type="button">兑换</button>
+              </div>
+              <p class="hint" id="redeemHint">演示卡密：`FC-880-START` 或 `FC-3000-PRO`</p>
+            </article>
+
+            <article class="ledger-card">
+              <div class="ledger-head">
+                <p class="eyebrow">Credit Ledger</p>
+                <strong>最近流水</strong>
+              </div>
+              <div class="ledger-list" id="ledgerList">
+                <div class="ledger-item">
+                  <div>
+                    <strong>新用户注册赠送</strong>
+                    <p>2026-05-05 09:30</p>
+                  </div>
+                  <span class="plus">+200</span>
+                </div>
+                <div class="ledger-item">
+                  <div>
+                    <strong>生成任务 IMG-2031</strong>
+                    <p>2026-05-05 10:18</p>
+                  </div>
+                  <span class="minus">-40</span>
+                </div>
+                <div class="ledger-item">
+                  <div>
+                    <strong>生成任务 IMG-2038</strong>
+                    <p>2026-05-05 11:04</p>
+                  </div>
+                  <span class="minus">-80</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-panel" data-panel="library">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Library</p>
+              <h3>最近生成作品</h3>
+            </div>
+          </div>
+
+          <div class="library-grid" id="libraryGrid">
+            <article class="library-card">
+              <div class="library-art art-a"></div>
+              <div class="library-meta">
+                <span class="library-tag">品牌广告</span>
+                <strong>护肤产品广告视觉</strong>
+                <p>1024x1024 · 40 积分</p>
+              </div>
+            </article>
+            <article class="library-card">
+              <div class="library-art art-b"></div>
+              <div class="library-meta">
+                <span class="library-tag">时尚编辑</span>
+                <strong>街头服饰海报视觉</strong>
+                <p>1536x1024 · 60 积分</p>
+              </div>
+            </article>
+            <article class="library-card">
+              <div class="library-art art-c"></div>
+              <div class="library-meta">
+                <span class="library-tag">概念设计</span>
+                <strong>幻想场景概念设定</strong>
+                <p>2048x2048 · 80 积分</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+  </html>

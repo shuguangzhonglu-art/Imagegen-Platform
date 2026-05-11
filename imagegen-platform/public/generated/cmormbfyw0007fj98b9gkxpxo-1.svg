@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171513"/>
+      <stop offset="55%" stop-color="#645648"/>
+      <stop offset="100%" stop-color="#E5DACD"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)" />
+  <circle cx="778" cy="184" r="123" fill="rgba(255,255,255,.18)" />
+  <text x="72" y="96" fill="#FFF9F0" font-size="28" font-family="Georgia, serif">Flux Credit Studio</text>
+  <text x="72" y="148" fill="#FFF9F0" font-size="58" font-family="Georgia, serif" font-weight="700">Image Output 1</text>
+  <text x="72" y="218" fill="#F4E9DA" font-size="26" font-family="Arial, sans-serif">中国60年代在收油菜花子</text>
+  <text x="72" y="926" fill="#E5D7C7" font-size="22" font-family="Arial, sans-serif">Style: 品牌广告</text>
+  <text x="72" y="962" fill="#E5D7C7" font-size="22" font-family="Arial, sans-serif">Quality: 标准质量 / Size: 1024x1024</text>
+</svg>
