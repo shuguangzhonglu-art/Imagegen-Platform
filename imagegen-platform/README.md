@@ -52,6 +52,35 @@ Current admin features:
 
 ## Production Deployment
 
+Quick start with Docker Compose:
+
+```bash
+cp deploy/production.env.example .env
+mkdir -p data public/generated
+docker compose up -d --build
+```
+
+Open after startup:
+
+```text
+http://YOUR_SERVER_IP:3000
+```
+
+Common operations:
+
+```bash
+docker compose logs -f
+docker compose ps
+docker compose restart
+docker compose down
+```
+
+Notes:
+
+- The container runs `prisma db push` and `npm run db:seed` automatically on startup.
+- Persistent data is stored in `./data` and generated images are stored in `./public/generated`.
+- Before first deployment, you must set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `OPENAI_API_KEY` in `.env`.
+
 Windows Docker deployment guide:
 
 ```text
